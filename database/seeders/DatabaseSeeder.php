@@ -1,0 +1,22 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        $this->call([
+            BarberSeeder::class,           // your existing seeder
+            ServiceCategorySeeder::class,  // your existing seeder
+            PosDemoSeeder::class,          // NEW – POS sample data
+        ]);
+
+        $this->call(PosDemoSeeder::class);
+    }
+}
